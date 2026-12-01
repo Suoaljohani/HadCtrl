@@ -36,6 +36,30 @@ jobs:
           sudo -u postgres createuser --superuser "$USER"
           bash scripts/db-test.sh
 
+  web:
+    name: Website (type-check, parity tests, production build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      # Public values only (same as the iOS app); the build embeds them in the browser bundle.
+      NEXT_PUBLIC_SUPABASE_URL: https://vffusttzqmerfofqianz.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable__q7R9yYmhyXRBznOYjyvRg_PWgaKdBh
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   ios-simulator:
     name: iOS simulator build + tests
     runs-on: macos-15

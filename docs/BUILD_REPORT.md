@@ -9,6 +9,9 @@
 | Swift packages | supabase-swift 2.55.7 + 6 transitive packages, locked by `Config/Package.resolved` (D-22) |
 | Bundle id | placeholder `invalid.hadctrl.app` |
 
+## Website build (web/), 2026-12-01
+Next.js 16.4.6 production build passes locally (Node 22). Deployment target: Vercel (team rehab21), root directory `web`; see the deployment record below once created.
+
 ## CI runs
 | Run | Commit | Database | iOS |
 |---|---|---|---|

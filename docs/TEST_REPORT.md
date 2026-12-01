@@ -1,5 +1,9 @@
 # Test report
 
+## Website (`web/`), run locally in this session, 2026-12-01
+- `npm run typecheck` (tsc strict): pass. `npm test` (node --test, parity with the iOS domain rules: CSV formula guard and quoting, task transitions incl. no self-approval, head approval scope, missing-is-not-zero readings, lower-is-better targets, computed overdue, director-member report review): **9/9 pass**. `npm run build` (Next.js 16.4.6, production): pass. `npm audit`: 0 vulnerabilities.
+- Visual check with Playwright (Chromium, 1440×900 and 390×844, light/dark, Arabic/English): landing page and every signed-in screen, signature dialog and ⌘K search. The signed-in screens were rendered against a **local stand-in for the Supabase API with sample records** (scratchpad only, not in the repository or the deployed site), because no account password is available to this session; no page or console errors. Not yet verified: sign-in and RPC writes against the hosted project from the website.
+
 ## Database: run locally in this session, 2026-11-23
 Command: `sudo -u postgres ./scripts/db-test.sh`
 Environment: Ubuntu 24.04 container, PostgreSQL 16.15, with the Supabase platform shim (`supabase/tests/local/00_supabase_shim.sql`: roles `anon`/`authenticated`/`service_role`, `auth.uid()` from JWT claims). The migrations run on an **empty** database every time.

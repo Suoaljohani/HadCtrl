@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* The same palette as the iOS asset catalog (HCInk, HCPrimary, …), light and dark. */
+:root {
+  --ink: #16343e;
+  --primary: #167c73;
+  --bg: #f2f6f7;
+  --surface: #ffffff;
+  --highlight: #b4eed3;
+  --muted: #4f6870;
+  --line: #dce5e8;
+  --good: #2e7d4f;
+  --warn: #9a6200;
+  --crit: #b3261e;
+  --neutral: #5b6b70;
+  --glass: rgb(255 255 255 / 0.62);
+  --shadow: 0 1px 2px rgb(22 52 62 / 0.06), 0 8px 28px rgb(22 52 62 / 0.08);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --ink: #e3eef0;
+  --primary: #3fb5a9;
+  --bg: #0d181c;
+  --surface: #152429;
+  --highlight: #1e5246;
+  --muted: #9db3b9;
+  --line: #26393f;
+  --good: #5cc28a;
+  --warn: #e0a63b;
+  --crit: #f2867e;
+  --neutral: #a7b6ba;
+  --glass: rgb(21 36 41 / 0.6);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-primary: var(--primary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-highlight: var(--highlight);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --color-neutral: var(--neutral);
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); min-height: 100dvh; }
+  ::selection { background: var(--highlight); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+}
+.num { font-variant-numeric: tabular-nums; }
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+}
+.glass-strong {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.chevron-bg {
+  background-image: linear-gradient(135deg, transparent 0 40%, color-mix(in srgb, var(--primary) 12%, transparent) 40% 60%, transparent 60%);
+  background-size: 48px 48px;
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--line) 0%, color-mix(in srgb, var(--line) 40%, var(--surface)) 50%, var(--line) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
