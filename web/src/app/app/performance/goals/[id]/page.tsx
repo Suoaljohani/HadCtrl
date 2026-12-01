@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowRight, Building2, CalendarClock, CheckCircle2, Circle, Flag, Smartphone, Target, User } from "lucide-react";
 import * as api from "@/lib/api";
-import { goalLifecycleTitle, goalTone, isDirector, priorityTitle } from "@/lib/domain";
+import { canRequestGoalCompletion, goalLifecycleTitle, goalTone, isDirector, priorityTitle } from "@/lib/domain";
 import { fmtDate, fmtNumber } from "@/lib/format";
 import { usePrefs } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
@@ -39,6 +39,10 @@ export default function GoalPage() {
   }
   if (director && ["draft", "active", "completion_pending"].includes(lc)) {
     options.push({ id: "cancel", label: t("إلغاء الهدف", "Cancel goal"), variant: "danger", needsNote: true, run: dec("cancel") });
+  }
+  if (canRequestGoalCompletion(g, user)) {
+    options.push({ id: "request", label: t("طلب إقفال الهدف", "Request goal completion"), variant: "primary",
+      run: (note, rid) => api.requestGoalCompletion({ goalId: g.id, version: g.version, note, requestId: rid }) });
   }
   const done = milestones.filter((m) => m.completed_at && m.approved_by).length;
 

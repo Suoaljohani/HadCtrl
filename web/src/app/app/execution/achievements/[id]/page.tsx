@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowRight, Building2, CalendarCheck, Send, Trophy, User, Users } from "lucide-react";
 import * as api from "@/lib/api";
-import { achievementStatusTitle, achievementTone, canDecideAchievement } from "@/lib/domain";
+import { achievementStatusTitle, achievementTone, canDecideAchievement, canEditAchievement } from "@/lib/domain";
+import AchievementForm from "@/components/AchievementForm";
 import { fmtDateTime } from "@/lib/format";
 import { usePrefs } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
@@ -44,6 +45,7 @@ export default function AchievementPage() {
           )}
         </div>
       </Card>
+      {canEditAchievement(a, user) && <Reveal><AchievementForm key={a.version} existing={a} onSaved={() => data.reload()} /></Reveal>}
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           <Reveal><Card className="p-6"><h2 className="mb-2 font-bold">{t("الوصف", "Description")}</h2><p className="whitespace-pre-wrap leading-relaxed">{a.description || "—"}</p></Card></Reveal>

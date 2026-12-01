@@ -326,3 +326,36 @@ function derivedId(base: string, suffix: string): string {
   const last = parseInt(base.slice(-2), 16) ^ suffix.charCodeAt(0);
   return base.slice(0, -2) + last.toString(16).padStart(2, "0");
 }
+
+// MARK: Department work: report drafts, indicator readings, achievements, goal completion
+
+export const saveReportDraft = (p: { reportId: string; content: Record<string, string>; revisionVersion: number | null; requestId: string }) =>
+  rpc<{ revision_id: string; revision: number; revision_version: number; report: { report_id: string; status: string; version: number } }>("save_report_draft", {
+    p_report_id: p.reportId, p_content: p.content, p_request_id: p.requestId,
+    ...(p.revisionVersion != null ? { p_expected_revision_version: p.revisionVersion } : {}),
+  });
+export const submitReport = (p: { reportId: string; draftRevisionId: string; version: number; requestId: string }) =>
+  rpc("submit_report", { p_report_id: p.reportId, p_draft_revision_id: p.draftRevisionId, p_expected_version: p.version, p_request_id: p.requestId });
+
+export const submitMeasurement = (p: {
+  definitionVersionId: string; periodId: string; requestId: string; value?: number | null; numerator?: number | null; denominator?: number | null;
+  notApplicableReason?: string | null; sourceNote?: string | null; correctionReason?: string | null;
+}) => rpc<{ measurement_id: string }>("submit_measurement", {
+  p_definition_version_id: p.definitionVersionId, p_period_id: p.periodId, p_request_id: p.requestId,
+  p_value: p.value ?? null, p_numerator: p.numerator ?? null, p_denominator: p.denominator ?? null,
+  p_not_applicable_reason: p.notApplicableReason || null, p_source_note: p.sourceNote || null, p_correction_reason: p.correctionReason || null,
+});
+
+export const saveAchievement = (p: {
+  id: string | null; version: number | null; departmentId: string; periodId: string; title: string; description: string;
+  impact: string; beneficiary: string | null; requestId: string;
+}) => rpc<{ achievement_id: string; status: string; version: number }>("save_achievement", {
+  p_department_id: p.departmentId, p_period_id: p.periodId, p_title: p.title, p_request_id: p.requestId,
+  ...(p.id ? { p_achievement_id: p.id, p_expected_version: p.version } : {}),
+  p_description: p.description, p_impact_text: p.impact, p_beneficiary: p.beneficiary || null,
+});
+export const submitAchievement = (p: { id: string; version: number; requestId: string }) =>
+  rpc<{ achievement_id: string; version: number }>("submit_achievement", { p_achievement_id: p.id, p_expected_version: p.version, p_request_id: p.requestId });
+
+export const requestGoalCompletion = (p: { goalId: string; version: number; note: string | null; requestId: string }) =>
+  rpc("request_goal_completion", { p_goal_id: p.goalId, p_expected_version: p.version, p_request_id: p.requestId, p_note: p.note });

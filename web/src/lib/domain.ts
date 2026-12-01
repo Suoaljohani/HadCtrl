@@ -281,3 +281,19 @@ export function entityHref(type: string, id: string): string | null {
     default: return null;
   }
 }
+
+// MARK: Department-side permissions (mirror ReportDetail/IndicatorDetail/AchievementDetail.permissions)
+
+const deptRoles = (u: UserContext, id: string) => u.departments.find((d) => d.id === id)?.roles ?? [];
+export const canEditReport = (r: Report, u: UserContext) =>
+  memberOf(u, r.department_id) && (r.status === "not_submitted" || r.status === "returned");
+export const canSubmitReport = (r: Report, u: UserContext) =>
+  deptRoles(u, r.department_id).includes("department_head") && (r.status === "not_submitted" || r.status === "returned");
+export const canSubmitReading = (row: IndicatorRow, u: UserContext, periodState: string) =>
+  deptRoles(u, row.department_id).includes("department_head") && !!row.version && !row.pending && !(periodState === "frozen" && !row.approved);
+export const canEditAchievement = (a: Achievement, u: UserContext) =>
+  memberOf(u, a.department_id) && (a.status === "draft" || a.status === "returned");
+export const canSubmitAchievement = (a: Achievement, u: UserContext) =>
+  deptRoles(u, a.department_id).includes("department_head") && (a.status === "draft" || a.status === "returned");
+export const canRequestGoalCompletion = (g: Goal, u: UserContext) =>
+  deptRoles(u, g.department_id).includes("department_head") && g.lifecycle === "active";

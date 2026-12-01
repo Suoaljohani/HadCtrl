@@ -5,12 +5,13 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Building2, CalendarClock, FileText, MessageSquare, Send, Smartphone } from "lucide-react";
 import * as api from "@/lib/api";
-import { canDecideReport, reportLifecycleStep, reportLifecycleTitles, reportStatusTitle, reportStatusTone } from "@/lib/domain";
+import { canDecideReport, canEditReport, canSubmitReport, reportLifecycleStep, reportLifecycleTitles, reportStatusTitle, reportStatusTone } from "@/lib/domain";
 import { fmtDateTime } from "@/lib/format";
 import { usePrefs } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { DecisionBar } from "@/components/Decision";
+import ReportEditor from "@/components/ReportEditor";
 import { Badge, Card, DetailSkeleton, EmptyState, Fact, LifecycleTrack, Reveal, cx, spring } from "@/components/ui";
 
 export default function ReportPage() {
@@ -28,6 +29,8 @@ export default function ReportPage() {
   const latest = submittedRevs[0];
   const decide = canDecideReport(r, user) && latest && r.latest_revision_id;
   const onTime = r.first_submitted_at ? r.first_submitted_at <= r.due_at : null;
+  const editable = canEditReport(r, user);
+  const draftRev = revisions.find((v) => v.state === "draft") ?? null;
 
   return (
     <div className="space-y-6">
@@ -55,10 +58,16 @@ export default function ReportPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
+          {editable && (
+            <Reveal>
+              <ReportEditor key={draftRev?.id ?? "new"} report={r} fields={fields} draft={draftRev} previous={latest ?? null}
+                canSubmit={canSubmitReport(r, user)} onChanged={() => data.reload()} />
+            </Reveal>
+          )}
           <Reveal>
             <Card className="p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-bold">{t("محتوى التقرير", "Report content")}</h2>
+                <h2 className="font-bold">{editable ? t("آخر نسخة مُسلّمة", "Last submitted version") : t("محتوى التقرير", "Report content")}</h2>
                 {submittedRevs.length > 1 && (
                   <div className="flex gap-1 rounded-full bg-line/60 p-1">
                     {submittedRevs.map((v, i) => (

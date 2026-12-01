@@ -29,7 +29,8 @@ function Execution() {
   return (
     <div>
       <PageHeader title={t("التنفيذ", "Execution")} subtitle={t("المهام والمنجزات", "Tasks and achievements")}
-        actions={canCreate && tab === "tasks" ? <Link href="/app/execution/tasks/new"><Button><Plus className="size-4" />{t("مهمة جديدة", "New task")}</Button></Link> : undefined} />
+        actions={canCreate && tab === "tasks" ? <Link href="/app/execution/tasks/new"><Button><Plus className="size-4" />{t("مهمة جديدة", "New task")}</Button></Link>
+          : tab === "achievements" && user.departments.length ? <Link href="/app/execution/achievements/new"><Button><Plus className="size-4" />{t("منجز جديد", "New achievement")}</Button></Link> : undefined} />
       <div className="mb-5">
         <Segmented id="exec" value={tab} onChange={(v) => router.replace(v === "tasks" ? "/app/execution" : "/app/execution?tab=achievements")}
           options={[{ value: "tasks", label: t("المهام", "Tasks") }, { value: "achievements", label: t("المنجزات", "Achievements") }]} />

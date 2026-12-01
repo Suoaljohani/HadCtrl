@@ -5,13 +5,14 @@ import { Suspense, useMemo, useState } from "react";
 import { AlertTriangle, ArrowDownRight, ArrowUpRight, Gauge, Target } from "lucide-react";
 import * as api from "@/lib/api";
 import {
-  goalLifecycleTitle, goalTone, indicatorMeetsTarget, isDirector, measurementStatusTitle, memberOf, readingActual, type IndicatorRow,
+  canSubmitReading, goalLifecycleTitle, goalTone, indicatorMeetsTarget, isDirector, measurementStatusTitle, memberOf, readingActual, type IndicatorRow,
 } from "@/lib/domain";
 import { fmtDate, fmtNumber } from "@/lib/format";
 import { usePrefs } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { DecisionBar } from "@/components/Decision";
+import ReadingButton from "@/components/ReadingDialog";
 import { Badge, Button, Card, CardLink, EmptyState, PageHeader, Segmented, SkeletonList, cx, spring } from "@/components/ui";
 
 export default function PerformancePage() { return <Suspense><Performance /></Suspense>; }
@@ -121,6 +122,7 @@ function Indicators() {
                   </div>
                 </div>
                 {r.pending && <Badge tone="info">{t(...measurementStatusTitle.submitted)}</Badge>}
+                {period && canSubmitReading(r, user, period.state) && <ReadingButton row={r} period={period} onDone={() => data.reload()} />}
                 {canDecide && r.pending && (
                   <DecisionBar onDone={() => data.reload()} options={[
                     { id: "a", label: t("اعتماد القراءة", "Approve reading"), variant: "primary", signature: { entityType: "measurement", entityId: r.pending.id, purpose: "approve" },
