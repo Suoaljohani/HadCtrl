@@ -10,7 +10,7 @@
 | Bundle id | placeholder `invalid.hadctrl.app` |
 
 ## Website build (web/), 2026-12-01
-Next.js 16.4.6 production build passes locally (Node 22). Deployment target: Vercel (team rehab21), root directory `web`; see the deployment record below once created.
+Next.js 16.4.6 production build passes locally (Node 22). Deployed on Vercel project `hadleadership` (team rehab21) from `main`: https://hadleadership-rehab21.vercel.app (2026-12-02, commit 0c3c240). The repository-root `vercel.json` builds `web/` with `@vercel/next`, so repository files are not served. Checked live: landing and sign-in pages load with no page errors, `/app` redirects to sign-in, and a wrong password reaches Supabase Auth and is rejected with the correct message. A real sign-in and write were not performed (no account credentials in this session).
 
 ## CI runs
 | Run | Commit | Database | iOS |

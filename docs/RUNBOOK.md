@@ -38,7 +38,7 @@ In the app, as the director: Settings → «الأقسام والموظفون» 
 
 ## 2d. Website (`web/`, Vercel)
 
-- Vercel project root directory: `web` (framework Next.js). Environment variables (all environments): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — public values only, never a secret/service_role key.
+- Vercel project `hadleadership` (team rehab21), production from `main`: https://hadleadership-rehab21.vercel.app. The root `vercel.json` builds `web/` with `@vercel/next`; keep it (or set Root Directory = `web`), otherwise Vercel serves the repository files as a static site. Environment variables (all environments): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — public values only, never a secret/service_role key.
 - Sign-in uses Supabase email + password; no redirect URL is needed. If password reset by email is added later, add the site URL to Supabase Auth → URL configuration first.
 - Local: `cd web && npm ci && npm run build && npm start`. CI job "Website" runs type-check, parity tests and the production build on every push.
 
